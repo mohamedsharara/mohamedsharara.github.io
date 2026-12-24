@@ -266,6 +266,14 @@ body{min-height:100svh;background:var(--ink);color:var(--paper);
     el.style.transitionDelay=(Math.min(idx,7)*70)+'ms';
     io.observe(el);
   });
+  setTimeout(function(){
+    var vh=window.innerHeight||0;
+    els.forEach(function(el){
+      if(el.classList.contains('in'))return;
+      var r=el.getBoundingClientRect();
+      if(r.top<vh&&r.bottom>0)el.classList.add('in');
+    });
+  },1200);
 })();
 </script>
 </body>
