@@ -353,11 +353,14 @@ body{min-height:100svh;background:var(--ink);color:var(--paper);
   }
 
   var nums=[].slice.call(document.querySelectorAll('[data-count]'));
-  function settle(n){n.textContent=n.getAttribute('data-count');}
+  function settle(n){n.dataset.fixed='1';n.textContent=n.getAttribute('data-count');}
   if(reduce||!window.requestAnimationFrame){nums.forEach(settle);return;}
   function run(n){
+    if(n.dataset.fixed||n.dataset.started)return;
+    n.dataset.started='1';
     var target=parseInt(n.getAttribute('data-count'),10)||0,start=null,dur=1100;
     function step(t){
+      if(n.dataset.fixed)return;
       if(!start)start=t;
       var p=Math.min((t-start)/dur,1);
       var e=1-Math.pow(1-p,3);
@@ -367,12 +370,14 @@ body{min-height:100svh;background:var(--ink);color:var(--paper);
     n.textContent='0';
     requestAnimationFrame(step);
   }
-  if(!('IntersectionObserver' in window)){nums.forEach(run);return;}
-  var io2=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){if(en.isIntersecting){run(en.target);io2.unobserve(en.target);}});
-  },{threshold:.4});
-  nums.forEach(function(n){io2.observe(n);});
-  setTimeout(function(){nums.forEach(function(n){if(n.textContent==='0'||n.textContent==='')settle(n);});},1900);
+  if(!('IntersectionObserver' in window)){nums.forEach(run);}
+  else{
+    var io2=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){run(en.target);io2.unobserve(en.target);}});
+    },{threshold:.4});
+    nums.forEach(function(n){io2.observe(n);});
+  }
+  setTimeout(function(){nums.forEach(function(n){if(!n.dataset.fixed)settle(n);});},1900);
 })();
 </script>
 </body>
