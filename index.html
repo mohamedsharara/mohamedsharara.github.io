@@ -1841,14 +1841,18 @@ img, video { max-width: 100%; height: auto; }
                     id: 502,
                     badge: "إصدار جديد",
                     title: "ملخصات ومراجعات جديدة",
-                    desc: "ملفات وملخصات وبنوك أسئلة جاهزة للطباعة والمراجعة، وتُحدَّث أول بأول على تليجرام.",
-                    btnText: "شوف الملفات",
-                    btnUrl: "https://t.me/codysec",
+                    desc: "تابعونا على قناة التليجرام والواتس كودي لتحميل المذكرات الجديدة ومتابعة كل جديد",
+                    btnText: "قناة الواتساب",
+                    btnUrl: "https://tinyurl.com/kody-wa",
+                    btnColor: "whatsapp",
+                    btn2Text: "قناة التليجرام",
+                    btn2Url: "https://t.me/codysec",
+                    btn2Color: "telegram",
                     imageUrl: "",
                     active: true
                 }
             ],
-            version: 6,
+            version: 7,
             projects: [
                 {
                     id: 201,
@@ -1975,6 +1979,25 @@ img, video { max-width: 100%; height: auto; }
         // ==========================================
         // 2.5 إدارة وعرض الإعلانات والتنويهات
         // ==========================================
+        function renderAnnouncementButton(text, url, color) {
+            const palettes = {
+                whatsapp: { bg: "#25D366", fg: "#052e16", icon: "fa-brands fa-whatsapp" },
+                telegram: { bg: "#229ED9", fg: "#ffffff", icon: "fa-brands fa-telegram" }
+            };
+            const p = palettes[color];
+            if (p) {
+                return `<a href="${url}" target="_blank" rel="noopener noreferrer" style="background:${p.bg};color:${p.fg};white-space:nowrap"
+                   class="flex-1 py-2 px-2.5 rounded-xl font-black text-[11px] sm:text-xs text-center shadow-md transition flex items-center justify-center gap-1.5">
+                    <i class="${p.icon}"></i><span>${text}</span>
+                </a>`;
+            }
+            return `<a href="${url}" target="_blank" rel="noopener noreferrer"
+               class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-black text-xs text-center shadow-md transition flex items-center justify-center gap-2">
+                <span>${text}</span>
+                <i class="fa-solid fa-arrow-up-left-from-square"></i>
+            </a>`;
+        }
+
         function renderAnnouncements() {
             const activeList = (appState.announcements || []).filter((a) => a.active);
             const countBadge = document.getElementById("nav-ann-count");
@@ -2027,12 +2050,9 @@ img, video { max-width: 100%; height: auto; }
                 <p class="text-xs text-slate-700 font-tajawal leading-relaxed">
                     ${current.desc}
                 </p>
-                <div class="pt-1">
-                    <a href="${current.btnUrl || '#'}" target="_blank" rel="noopener noreferrer"
-                       class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-black text-xs text-center shadow-md transition flex items-center justify-center gap-2">
-                        <span>${current.btnText || "التفاصيل"}</span>
-                        <i class="fa-solid fa-arrow-up-left-from-square"></i>
-                    </a>
+                <div class="pt-1 flex flex-wrap gap-2">
+                    ${renderAnnouncementButton(current.btnText || "التفاصيل", current.btnUrl || "#", current.btnColor)}
+                    ${current.btn2Text && current.btn2Url ? renderAnnouncementButton(current.btn2Text, current.btn2Url, current.btn2Color) : ""}
                 </div>
             `;
 
@@ -2116,6 +2136,16 @@ img, video { max-width: 100%; height: auto; }
                 imageUrl: finalImg,
                 active: true
             };
+
+            if (editId) {
+                const prevItem = appState.announcements.find((a) => a.id === Number(editId));
+                if (prevItem) {
+                    itemData.btnColor = prevItem.btnColor || "";
+                    itemData.btn2Text = prevItem.btn2Text || "";
+                    itemData.btn2Url = prevItem.btn2Url || "";
+                    itemData.btn2Color = prevItem.btn2Color || "";
+                }
+            }
 
             if (editId) {
                 const idx = appState.announcements.findIndex((a) => a.id === Number(editId));
