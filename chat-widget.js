@@ -57,6 +57,7 @@
 .ms-fld input,.ms-fld select{width:100%;border:1px solid #d8c69f;border-radius:8px;padding:7px 9px;font-size:12px;color:var(--p-ink);background:#fff}
 .ms-err{color:#b91c1c;font-size:10.6px;min-height:13px;line-height:1.5}
 .ms-sub{margin-top:2px;background:var(--p-wood-mid);color:var(--p-cream);border:0;border-radius:8px;padding:9px;font-size:11.8px;font-weight:800;width:100%;cursor:pointer}
+.ms-sub:disabled{opacity:.6;cursor:default}
 .ms-foot{border-top:1px solid #e7d9b4;background:var(--p-cream);padding:7px 9px 8px}
 .ms-inrow{display:flex;gap:6px;align-items:center}
 .ms-in{flex:1;border:1px solid #d8c69f;border-radius:999px;padding:8px 12px;font-size:11.8px;color:var(--p-ink);background:#fffdf3;outline:none}
@@ -74,10 +75,9 @@
   .ms-m{font-size:12.2px}
 }
 `;
-  var tag = document.createElement('style'); tag.id = 'ms-widget-css'; tag.textContent = css;
-  document.head.appendChild(tag);
-  window.__MS_WIDGET_CSS__ = 1;
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 })();
+
 /* مساعدة أستاذ محمد — نسخة بدون AI، كل الكلام في مكان واحد */
 (function () {
   'use strict';
@@ -142,6 +142,8 @@
     bookingFields: { name: 'الاسم', phone: 'رقم الموبايل', grade: 'الصف' },
     bookingPick: 'اختار صفك',
     bookingSend: 'أرسل الطلب للأستاذ',
+    bookingSending: 'بيبعت…',
+    bookingOk: 'تم استلام طلبك، الأستاذ هيكلمك.',
     bookingNeed: 'محتاجة الاسم ورقم موبايل صحيح (١١ رقم) والصف قبل ما أبعت.',
     bookingHandoff: 'تمام، فتحتلك واتساب الأستاذ ومكتوب فيه اسمك ورقمك وصفك. دوس إرسال هناك وهيوصل له على طول.',
     bookingFail: 'مش قادرة أوصل الطلب للمنصة دلوقتي. الزر اللي تحت بيفتح واتساب وبياخد بياناتك معاه جاهزة، فمش هتكتبها تاني.',
@@ -329,22 +331,60 @@
     form.querySelector('#msBook').onclick = submitBooking;
     scroll();
   }
-  function cleanPhone(v) { return String(v || '').replace(/[^\d+]/g, '').replace(/^\+?20/, '0'); }
+  function cleanPhone(v) {
+    var d = String(v || '')
+      .replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); })
+      .replace(/[^\d]/g, '');
+    if (d.indexOf('0020') === 0) d = d.slice(4);
+    else if (d.length === 12 && d.indexOf('20') === 0) d = d.slice(2);
+    if (d.length === 10 && d.charAt(0) === '1') d = '0' + d;
+    return d;
+  }
+  var sending = false;
   function submitBooking() {
-    var name = (document.getElementById('msName').value || '').trim();
-    var phone = cleanPhone(document.getElementById('msPhone').value);
-    var gid = document.getElementById('msGrade').value;
-    var err = document.getElementById('msErr');
+    if (sending) return;
+    var nameEl = document.getElementById('msName'), phoneEl = document.getElementById('msPhone'), gradeEl = document.getElementById('msGrade');
+    var btnEl = document.getElementById('msBook'), err = document.getElementById('msErr');
+    if (!nameEl || !phoneEl || !gradeEl || !btnEl || !err) return;
+    var name = (nameEl.value || '').trim();
+    var phone = cleanPhone(phoneEl.value);
+    var gid = gradeEl.value;
     if (name.length < 2 || !/^01\d{9}$/.test(phone) || !gid) { err.textContent = T.bookingNeed; return; }
     err.textContent = '';
     S.name = name; S.phone = phone; S.grade = gid;
-    var url = waLink();
-    var w = window.open(url, '_blank');
-    bot(esc(T.bookingHandoff), actions([
-      { label: T.waBtn, kind: 'p', href: url },
-      { label: T.plansBtn, kind: 'g', href: CFG.plans }
-    ]));
-    S.sent = true;
+    sending = true; btnEl.disabled = true; btnEl.textContent = T.bookingSending;
+    fetch(CFG.api + CFG.leadPath, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, phone: phone, grade: gid })
+    }).then(function (r) {
+      return r.text().then(function (txt) {
+        var data = {};
+        try { data = JSON.parse(txt) || {}; } catch (e) {}
+        return { ok: r.ok, status: r.status, data: data };
+      });
+    }).then(function (res) {
+      sending = false;
+      if (res.ok && res.data && res.data.ok !== false) {
+        btnEl.textContent = T.bookingSend;
+        btnEl.disabled = true;
+        S.sent = true;
+        bot(esc(T.bookingOk), actions([{ label: T.plansBtn, kind: 'p', href: CFG.plans }]));
+        return;
+      }
+      btnEl.disabled = false; btnEl.textContent = T.bookingSend;
+      if (res.status === 400) {
+        err.textContent = (res.data && (res.data.error || res.data.message)) || T.bookingNeed;
+        return;
+      }
+      failBooking();
+    }).catch(function () { sending = false; failBooking(); });
+  }
+  function failBooking() {
+    var btnEl = document.getElementById('msBook');
+    if (btnEl) { btnEl.disabled = false; btnEl.textContent = T.bookingSend; }
+    bot(esc(T.bookingFail), actions([{ label: T.waBtn, kind: 'p', href: waLink() }]));
   }
   function waLink(extra) {
     var lines = ['السلام عليكم أستاذ محمد،'];
@@ -392,15 +432,21 @@
     if (st === 'objections') { user('غالي عليّا'); return objection('غالي'); }
     if (st === 'channels') { user('عندك فيديوهات شرح؟'); return channelsScreen(); }
     if (st === 'booking') { user('احجز مع الأستاذ'); bookingScreen(); return fillDemo(); }
-    if (st === 'sent') {
+    if (st === 'sent' || st === 'ok') {
       user('احجز مع الأستاذ'); bookingScreen(); fillDemo();
-      window.fetch = function (u, o) {
-        if (String(u).indexOf('/api/public/lead') > -1) return Promise.resolve({ ok: true, json: function () { return Promise.resolve({ ok: true }); } });
-        return Promise.resolve({ ok: false, json: function () { return Promise.resolve({}); } });
-      };
+      mockLead(200, { ok: true });
       return submitBooking();
     }
-    if (st === 'fail') { user('احجز مع الأستاذ'); bookingScreen(); fillDemo(); return submitBooking(); }
+    if (st === 'bad') {
+      user('احجز مع الأستاذ'); bookingScreen(); fillDemo();
+      mockLead(400, { ok: false, error: 'اكتب الاسم بالكامل (٣ حروف على الأقل).' });
+      return submitBooking();
+    }
+    if (st === 'fail') {
+      user('احجز مع الأستاذ'); bookingScreen(); fillDemo();
+      mockLead(500, { ok: false });
+      return submitBooking();
+    }
     if (st === 'long') {
       var qs = ['الاشتراك بكام لأولى ثانوي؟', 'والترم التاني لوحده؟', 'طيب المراجعة بكام؟', 'وفيه كام حصة مجانية؟', 'إزاي أدفع؟'];
       var as = ['أولى ثانوي: الترم 200 جنيه، والترمين مع بعض 350، والمراجعة 150.',
@@ -414,14 +460,22 @@
     }
     if (st === 'fallback') { var i = panel.querySelector('#msInput'); i.value = 'المنصة بتشتغل على الموبايل؟'; return send(); }
   }
-  function fillDemo() {
-    document.getElementById('msName').value = 'محمد أحمد';
+  function mockLead(status, body) {
+    window.fetch = function (u) {
+      if (String(u).indexOf('/api/public/lead') > -1) {
+        return Promise.resolve({ ok: status >= 200 && status < 300, status: status, text: function () { return Promise.resolve(JSON.stringify(body || {})); } });
+      }
+      return Promise.resolve({ ok: true, status: 200, text: function () { return Promise.resolve('{}'); } });
+    };
+  }
+  function fillDemo() {    document.getElementById('msName').value = 'محمد أحمد';
     document.getElementById('msPhone').value = '01012345678';
     document.getElementById('msGrade').value = 's1';
   }
 
   window.MS_UI = { demo: demo, mount: mount, loadPrices: loadPrices, openPanel: toggle, greeting: greeting, gradesScreen: gradesScreen, priceScreen: priceScreen, signupScreen: signupScreen, objectionsScreen: objectionsScreen, bookingScreen: bookingScreen, channelsScreen: channelsScreen, send: send, state: S };
 })();
+
 
 (function () {
   function boot() {
