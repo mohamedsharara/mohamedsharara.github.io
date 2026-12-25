@@ -428,6 +428,10 @@
     if (!window.MS_UI || !window.MS_ASSISTANT) return;
     MS_UI.mount();
     MS_UI.loadPrices();
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('chat') === 'open') setTimeout(function () { MS_UI.openPanel(true); }, 300);
+    } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
