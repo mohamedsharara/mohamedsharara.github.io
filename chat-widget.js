@@ -20,9 +20,10 @@
 .ms-pill b{font-size:13px;font-weight:800;color:var(--p-gold-soft)}
 .ms-pill span{font-size:11px;color:#e8dcc8}
 .ms-panel[hidden]{display:none!important}
-.ms-panel{position:fixed;bottom:88px;left:18px;background:var(--p-cream);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+.ms-panel{position:fixed;bottom:88px;left:18px;width:290px;height:480px;background:var(--p-cream);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
   border:1px solid rgba(245,158,11,.55);box-shadow:0 20px 44px rgba(0,0,0,.5)}
-.ms-panel.v-a{width:340px;height:480px;max-height:calc(100vh - 130px)}
+.ms-panel{max-height:calc(100vh - 130px)}
+.ms-panel.v-a{width:290px;height:480px;max-height:calc(100vh - 130px)}
 .ms-panel.v-b{width:400px;height:540px;max-height:calc(100vh - 130px);border-radius:8px;border:1px solid var(--p-gold);
   box-shadow:0 6px 16px rgba(0,0,0,.28)}
 .ms-head{background:linear-gradient(150deg,var(--p-wood-mid),var(--p-wood-dark));padding:10px 12px;display:flex;align-items:center;gap:9px;border-bottom:2px solid var(--p-gold)}
@@ -32,14 +33,14 @@
 .ms-htxt i{display:block;color:#e6d5b8;font-size:10.4px;font-style:normal;margin-top:2px}
 .ms-close{background:rgba(255,247,219,.14);border:0;color:var(--p-cream);width:26px;height:26px;border-radius:8px;font-size:14px;cursor:pointer;line-height:1}
 .ms-body{flex:1;min-height:0;overflow:auto;background:#fdf8ea;padding:10px;display:flex;flex-direction:column;gap:8px}
-.ms-m{max-width:90%;padding:8px 10px;border-radius:12px;font-size:12.4px;line-height:1.65;color:var(--p-ink)}
+.ms-m{max-width:92%;padding:8px 9px;border-radius:12px;font-size:12.2px;line-height:1.65;color:var(--p-ink)}
 .ms-bot{align-self:flex-start;background:var(--p-cream);border:1px solid #e7d9b4;border-top-right-radius:3px}
 .ms-user{align-self:flex-end;background:var(--p-wood-mid);color:var(--p-cream);border-top-left-radius:3px}
 .ms-ul{margin:5px 0 0;padding:0 15px 0 0;list-style:disc}
 .ms-ul li{margin:2px 0}
 .ms-small{margin-top:6px;font-size:11px;color:#7a6446;line-height:1.55}
 .ms-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-.ms-chip{font-size:10.8px;padding:5px 8px;border-radius:999px;border:1px solid #d8c69f;background:#fffdf3;color:var(--p-wood-mid);font-weight:700;cursor:pointer}
+.ms-chip{font-size:10.6px;padding:5px 7px;border-radius:999px;border:1px solid #d8c69f;background:#fffdf3;color:var(--p-wood-mid);font-weight:700;cursor:pointer}
 .ms-chip:hover{background:#fdf3d8}
 .ms-actions{display:flex;flex-direction:column;gap:5px;margin-top:7px}
 .ms-a{display:block;text-align:center;padding:9px;border-radius:9px;font-size:11.8px;font-weight:800;text-decoration:none;cursor:pointer}
@@ -62,7 +63,7 @@
   .ms-btn{width:54px;height:54px}
   .ms-pill{display:none}
   .ms-panel{bottom:80px;left:16px;right:auto}
-  .ms-panel.v-a{width:min(320px,calc(100vw - 48px));height:auto;max-height:60vh}
+  .ms-panel,.ms-panel.v-a{width:min(280px,calc(100vw - 56px));height:auto;max-height:60vh}
   .ms-panel.v-b{width:min(360px,calc(100vw - 40px));height:auto;max-height:72vh}
   .ms-body{padding:9px;gap:7px}
   .ms-m{font-size:12.2px}
