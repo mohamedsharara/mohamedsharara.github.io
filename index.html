@@ -1704,7 +1704,7 @@ img, video { max-width: 100%; height: auto; }
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block font-bold text-emerald-300 mb-1"><i class="fa-brands fa-whatsapp ml-1"></i> رقم الواتساب (بدون +)</label>
-                            <input type="text" id="input-wa-phone" required placeholder="https://tinyurl.com/kody-wa" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-mono" dir="ltr">
+                            <input type="text" id="input-wa-phone" placeholder="https://tinyurl.com/kody-wa" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-mono" dir="ltr">
                         </div>
                         <div>
                             <label class="block font-bold text-emerald-300 mb-1">رقم العرض على البطاقة</label>
@@ -2518,7 +2518,7 @@ img, video { max-width: 100%; height: auto; }
             document.getElementById("input-stat-exp").value = appState.statExp;
             document.getElementById("input-tg-url").value = appState.telegramUrl;
             document.getElementById("input-tg-subs").value = appState.telegramSubs;
-            document.getElementById("input-wa-phone").value = appState.whatsappPhone;
+            document.getElementById("input-wa-phone").value = appState.whatsappUrl || "https://tinyurl.com/kody-wa";
             document.getElementById("input-wa-display").value = appState.whatsappDisplay;
             document.getElementById("input-yt-url").value = appState.youtubeUrl;
 
