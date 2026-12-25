@@ -429,6 +429,40 @@
             filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
         @media (max-width:639px){ .kody-logo{width:84px;height:84px} }
 
+        /* ساعة المكتب: على الموبايل بتظهر لوحدها في الركن من غير ما تاخد مساحة أو تزحزح حاجة */
+        #desk-accessories{position:relative}
+        #cup-group{display:flex;align-items:center;gap:1rem}
+        @media (max-width:639px){
+            #cup-group{position:absolute;left:8px;bottom:8px;gap:0;line-height:0;z-index:5}
+            #cup-group .desk-cup{display:none}
+        }
+
+        /* ===== ساعة المكتب: الوجه والإطار ===== */
+        #desk-clock{
+            position:relative;
+            width:56px;height:56px;
+            border-radius:50%;
+            background:#e7e5e4;
+            border:5px solid #44403c;
+            box-shadow:0 10px 15px -3px rgba(0,0,0,.35);
+            display:flex;align-items:center;justify-content:center;
+            line-height:0;
+        }
+        /* ===== العقارب: كلها بتلف حول طرفها السفلي اللي في نص الوجه ===== */
+        #desk-clock .hand{
+            position:absolute;
+            left:50%;bottom:50%;
+            transform-origin:50% 100%;
+            border-radius:1px;
+            transform:translateX(-50%) rotate(0deg);
+            will-change:transform;
+        }
+        #desk-clock .hand.hour{width:3px;height:15px;background:#1c1917}   /* الساعات: أقصر وأتخن */
+        #desk-clock .hand.min {width:2px;height:19px;background:#e11d48}   /* الدقايق: أطول، أحمر */
+        #desk-clock .hand.sec {width:1px;height:22px;background:#44403c}   /* الثواني: أطول وأرفع */
+        /* نقطة المركز فوق العقارب */
+        #desk-clock .pin{width:6px;height:6px;border-radius:50%;background:#1c1917;position:relative;z-index:10}
+
         /* توهج متدرّج للمبة بادج الترحيب: خافت ثم قوي ثم خافت، بنفس توقيت 1s */
         .led-core{animation:ledGlow 1s ease-in-out infinite}
         @keyframes ledGlow{
@@ -1264,7 +1298,7 @@ img, video { max-width: 100%; height: auto; }
             </div>
 
             <!-- إكسسوارات سطح المكتب العلوية (كوب البرمجة، ساعة المكتب، ملاحظات Python & AI) -->
-            <div class="flex flex-wrap items-center justify-between gap-4 mb-6 px-2">
+            <div id="desk-accessories" class="flex flex-wrap items-center justify-between gap-4 mb-6 px-2">
                 <!-- ملاحظات Python و AI على اليمين -->
                 <div class="flex items-center gap-3">
                     <div class="sticky-note px-3 py-1.5 rounded text-xs font-mono font-black rotate-3 border-b-2 border-amber-500">
@@ -1291,22 +1325,21 @@ img, video { max-width: 100%; height: auto; }
                 </div>
 
                 <!-- كوب القهوة البرمجي </> وساعة المكتب على اليسار -->
-                <div class="hidden sm:flex items-center gap-4">
-                    <!-- ساعة مكتب صغيرة -->
-                    <div id="desk-clock" class="w-11 h-11 rounded-full bg-stone-200 border-4 border-stone-700 shadow-lg flex items-center justify-center relative" title="الساعة الحقيقية">
-                        <div class="ch-hour" style="position:absolute;left:50%;bottom:50%;width:2px;height:12px;background:#1c1917;border-radius:1px;transform-origin:50% 100%;transform:translateX(-50%) rotate(0deg)"></div>
-                        <div class="ch-min" style="position:absolute;left:50%;bottom:50%;width:2px;height:14px;background:#e11d48;border-radius:1px;transform-origin:50% 100%;transform:translateX(-50%) rotate(0deg)"></div>
-                        <div class="ch-sec" style="position:absolute;left:50%;bottom:50%;width:1px;height:15px;background:#44403c;border-radius:1px;transform-origin:50% 100%;transform:translateX(-50%) rotate(0deg)"></div>
-                        <div class="w-1.5 h-1.5 rounded-full bg-stone-900 z-10"></div>
+                <div id="cup-group" class="items-center gap-4">
+                    <div id="desk-clock" title="الساعة الحقيقية">
+                        <div class="hand hour"></div>
+                        <div class="hand min"></div>
+                        <div class="hand sec"></div>
+                        <div class="pin"></div>
                     </div>
                     <script>
                     (function () {
                         function startDeskClock() {
                             var face = document.getElementById("desk-clock");
                             if (!face) return;
-                            var hh = face.querySelector(".ch-hour"),
-                                mm = face.querySelector(".ch-min"),
-                                ss = face.querySelector(".ch-sec");
+                            var hh = face.querySelector(".hand.hour"),
+                                mm = face.querySelector(".hand.min"),
+                                ss = face.querySelector(".hand.sec");
                             function tick() {
                                 var d = new Date();
                                 var sec = d.getSeconds() + d.getMilliseconds() / 1000;
@@ -1327,7 +1360,7 @@ img, video { max-width: 100%; height: auto; }
                     })();
                     </script>
                     <!-- كوب القهوة الأبيض بشعار </> -->
-                    <div class="relative flex items-center">
+                    <div class="desk-cup relative flex items-center">
                         <div class="w-12 h-12 rounded-b-2xl rounded-t-md bg-gradient-to-r from-slate-100 to-slate-300 shadow-xl flex items-center justify-center border-t-4 border-amber-950">
                             <span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-mono text-[10px] font-bold">&lt;/&gt;</span>
                         </div>
