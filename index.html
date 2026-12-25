@@ -1378,26 +1378,41 @@ img, video { max-width: 100%; height: auto; }
 
                         <!-- المشهد التفاعلي: هاتف ذكي بمحادثة واتساب حية + مفكرة ورقية -->
                         <div class="relative h-48 rounded-2xl bg-emerald-950/55 border border-emerald-400/25 p-3 flex items-center justify-center gap-3 overflow-hidden">
-                            <!-- مجسم الهاتف الذكي -->
+                            <!-- مجسم الهاتف الذكي: مشهد قناة واتساب (ملف وبيتبعت ولينك) -->
                             <div class="w-36 h-44 bg-zinc-900 rounded-2xl border-2 border-zinc-600 shadow-2xl p-2 flex flex-col justify-between relative z-10">
-                                <!-- شريط علوي للهاتف -->
+                                <!-- شريط علوي: قناة -->
                                 <div class="flex items-center gap-1.5 bg-emerald-800/90 px-2 py-1 rounded-lg">
-                                    <i class="fa-brands fa-whatsapp text-emerald-300 text-xs"></i>
-                                    <span class="text-[9px] font-bold text-white truncate">أ. محمد شرارة</span>
+                                    <i class="fa-solid fa-bullhorn text-emerald-300 text-xs"></i>
+                                    <span class="text-[9px] font-bold text-white" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">قناة كودي</span>
                                 </div>
-                                <!-- فقاعات الدردشة -->
+                                <!-- فقاعات القناة: ملف بيتحمّل ولينك بمعاينة -->
                                 <div class="space-y-1.5 my-auto text-[9px] leading-tight">
-                                    <div class="bg-zinc-800 text-zinc-200 p-1.5 rounded-lg rounded-tr-none">
-                                        السلام عليكم يا مستر 👋
+                                    <div class="bg-emerald-700 text-white p-1.5 rounded-lg rounded-tr-none">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="rounded bg-white/95 text-rose-600 flex items-center justify-center" style="width:1.05rem;height:1.35rem;flex:none">
+                                                <i class="fa-solid fa-file-pdf" style="font-size:.6rem"></i>
+                                            </span>
+                                            <span style="min-width:0">
+                                                <span class="block font-bold" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">ملزمة المراجعة.pdf</span>
+                                                <span class="block text-emerald-100/85" style="font-size:.44rem">جارٍ التحميل</span>
+                                            </span>
+                                        </div>
+                                        <div class="mt-1 rounded-full bg-emerald-900/70 overflow-hidden" style="height:.2rem">
+                                            <div class="bg-emerald-300 rounded-full" style="height:100%;width:68%"></div>
+                                        </div>
                                     </div>
-                                    <div class="bg-emerald-700 text-white p-1.5 rounded-lg rounded-tl-none text-left">
-                                        أهلاً بك! كيف أساعدك؟
+                                    <div class="bg-zinc-800 text-zinc-200 p-1.5 rounded-lg rounded-tl-none text-left">
+                                        <div class="flex items-center gap-1">
+                                            <i class="fa-solid fa-link text-emerald-400" style="font-size:.5rem"></i>
+                                            <span class="text-emerald-300" style="font-size:.46rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">mohamedsharara.github.io</span>
+                                        </div>
+                                        <div class="text-zinc-300" style="font-size:.46rem;margin-top:.1rem">بنوك الأسئلة والمراجعات</div>
                                     </div>
                                 </div>
-                                <!-- شريط كتابة الرسالة -->
-                                <div class="bg-zinc-800 rounded-full px-2 py-0.5 text-[8px] text-zinc-400 flex items-center justify-between">
-                                    <span>اكتب رسالتك...</span>
-                                    <i class="fa-solid fa-paper-plane text-emerald-400"></i>
+                                <!-- شريط سفلي: رسائل القناة -->
+                                <div class="bg-emerald-800/70 rounded-full text-emerald-100 flex items-center justify-center gap-1" style="padding:.1rem .4rem;font-size:.44rem">
+                                    <i class="fa-solid fa-bullhorn" style="font-size:.4rem"></i>
+                                    <span>رسائل القناة</span>
                                 </div>
                             </div>
 
