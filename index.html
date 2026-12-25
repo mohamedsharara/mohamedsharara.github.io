@@ -424,20 +424,6 @@
             border:1px solid rgba(226,192,122,.28);box-shadow:0 3px 8px -6px rgba(0,0,0,.8);white-space:nowrap}
         .skill-chip i{color:#e2c07a;font-size:.72rem}
 
-        /* لمبة إشارة صغيرة (LED) لبادج الترحيب: تنوّر وتطفي */
-        .led-dot{display:inline-block;flex:none;width:.5rem;height:.5rem;border-radius:9999px;
-            background-color:#16202b;box-shadow:inset 0 0 0 1px rgba(226,192,122,.30);
-            animation:ledBlink 3s ease-in-out infinite}
-        @keyframes ledBlink{
-            0%,45%{background-color:#34d399;
-                box-shadow:0 0 5px 1px rgba(52,211,153,.85), 0 0 10px 2px rgba(52,211,153,.30)}
-            55%,100%{background-color:#16202b;box-shadow:inset 0 0 0 1px rgba(226,192,122,.30)}
-        }
-        @media (prefers-reduced-motion: reduce){
-            .led-dot{animation:none;background-color:#34d399;
-                box-shadow:0 0 5px 1px rgba(52,211,153,.85), 0 0 10px 2px rgba(52,211,153,.30)}
-        }
-
         /* شريط التابات العلوي */
         .top-tabs-bar{backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);
             transition:background-color .25s ease,box-shadow .25s ease,backdrop-filter .25s ease,-webkit-backdrop-filter .25s ease,border-color .25s ease}
@@ -1131,7 +1117,7 @@ img, video { max-width: 100%; height: auto; }
                             <!-- البيانات الشخصية المثبتة على اللوحة -->
                             <div class="text-center sm:text-right space-y-2.5 flex-1">
                                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950/75 text-amber-200 text-xs font-bold border border-amber-400/30 shadow">
-                                    <span class="led-dot" aria-hidden="true"></span>
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                                     <span id="display-badge-top">مرحباً بكم في مكتبي الرقمي التفاعلي</span>
                                 </div>
 
