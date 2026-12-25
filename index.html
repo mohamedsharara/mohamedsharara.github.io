@@ -1900,7 +1900,7 @@ img, video { max-width: 100%; height: auto; }
                     active: true
                 }
             ],
-            version: 10,
+            version: 12,
             projects: [
                 {
                     id: 201,
@@ -2346,7 +2346,7 @@ img, video { max-width: 100%; height: auto; }
                     card.rel = "noopener noreferrer";
                 }
                 card.setAttribute("aria-label", proj.title);
-                card.className = "group bg-stone-100 hover:bg-white text-slate-900 rounded-2xl p-4 shadow-lg border-t-8 border-amber-600 cursor-pointer transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between no-underline";
+                card.className = "group block bg-stone-100 hover:bg-white text-slate-900 rounded-2xl p-4 shadow-lg border-t-8 border-amber-600 " + (hasUrl ? "cursor-pointer hover:-translate-y-1.5 " : "") + "transition-all duration-300 flex flex-col justify-between no-underline";
                 card.innerHTML = `
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
@@ -2376,15 +2376,17 @@ img, video { max-width: 100%; height: auto; }
                     </div>
                 `;
                 const info = card.querySelector(".js-proj-info");
-                const openDetails = (ev) => {
-                    ev.preventDefault();
-                    ev.stopPropagation();
-                    openProjectDetailModal(proj.id);
-                };
-                info.addEventListener("click", openDetails);
-                info.addEventListener("keydown", (ev) => {
-                    if (ev.key === "Enter" || ev.key === " ") openDetails(ev);
-                });
+                if (info) {
+                    const openDetails = (ev) => {
+                        ev.preventDefault();
+                        ev.stopPropagation();
+                        openProjectDetailModal(proj.id);
+                    };
+                    info.addEventListener("click", openDetails);
+                    info.addEventListener("keydown", (ev) => {
+                        if (ev.key === "Enter" || ev.key === " ") openDetails(ev);
+                    });
+                }
                 container.appendChild(card);
             });
         }
