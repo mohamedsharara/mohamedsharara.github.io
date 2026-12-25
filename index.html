@@ -1635,8 +1635,8 @@ img, video { max-width: 100%; height: auto; }
                 </h3>
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="exitEditMode()" class="px-3 py-1.5 rounded-xl bg-white text-slate-900 hover:bg-rose-500 hover:text-white font-bold text-xs transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-eye-slash"></i>
-                        <span>خروج من وضع الإعدادات</span>
+                        <i class="fa-solid fa-lock"></i>
+                        <span>قفل الإعدادات</span>
                     </button>
                     <button onclick="closeCustomizeModal()" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-rose-600 text-white flex items-center justify-center transition">
                         <i class="fa-solid fa-xmark"></i>
@@ -1649,9 +1649,10 @@ img, video { max-width: 100%; height: auto; }
                 <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800 space-y-3">
                     <label class="block font-extrabold text-amber-200">الصورة الشخصية على لوحة الفلين</label>
                     <div class="flex flex-col sm:flex-row items-center gap-3">
+                        <img id="avatar-preview" alt="" class="hidden w-16 h-16 rounded-xl object-cover border-2 border-amber-400/50 shrink-0">
                         <label class="w-full sm:w-auto cursor-pointer px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs text-center transition flex items-center justify-center gap-2 shrink-0">
-                            <i class="fa-solid fa-upload"></i>
-                            <span>اختر صورة من جهازك</span>
+                            <i class="fa-solid fa-camera"></i>
+                            <span>تغيير الصورة</span>
                             <input type="file" id="input-avatar-file" accept="image/*" onchange="handleAvatarFileUpload(event)" class="hidden">
                         </label>
                         <input type="text" id="input-avatar-url" placeholder="أو ضع رابط الصورة المباشر هنا (URL)..." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-500">
@@ -1723,8 +1724,8 @@ img, video { max-width: 100%; height: auto; }
                     </button>
                     <div class="flex items-center gap-2 flex-1 sm:flex-none justify-end">
                         <button type="button" onclick="exitEditMode()" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-rose-500 hover:text-white font-black text-xs sm:text-sm shadow-lg transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-eye-slash"></i>
-                            <span>خروج من وضع الإعدادات</span>
+                            <i class="fa-solid fa-lock"></i>
+                            <span>قفل الإعدادات</span>
                         </button>
                         <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-sm shadow-lg transition">
                             حفظ التغييرات فوراً
@@ -2539,7 +2540,9 @@ img, video { max-width: 100%; height: auto; }
             reader.onload = (e) => {
                 tempUploadedAvatar = e.target.result;
                 document.getElementById("input-avatar-url").value = "تم اختيار صورة من الجهاز ✓";
-                showToast("تم تحميل الصورة جاهزة للحفظ");
+                const pv = document.getElementById("avatar-preview");
+                if (pv) { pv.src = e.target.result; pv.classList.remove("hidden"); }
+                showToast("تم تحميل الصورة، اضغط حفظ التغييرات");
             };
             reader.readAsDataURL(file);
         }
@@ -2736,7 +2739,7 @@ img, video { max-width: 100%; height: auto; }
       ex.id = 'exit-edit-mode';
       ex.setAttribute('title','خروج من وضع الإعدادات');
       ex.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 border border-white/40 hover:bg-rose-500 hover:text-white transition flex items-center gap-1.5';
-      ex.innerHTML = '<i class="fa-solid fa-eye-slash"></i><span class="hidden sm:inline">خروج من وضع الإعدادات</span><span class="sm:hidden">خروج</span>';
+      ex.innerHTML = '<i class="fa-solid fa-lock"></i><span class="hidden sm:inline">قفل الإعدادات</span><span class="sm:hidden">قفل</span>';
       ex.addEventListener('click', exitEditMode);
       host.appendChild(ex);
     }
