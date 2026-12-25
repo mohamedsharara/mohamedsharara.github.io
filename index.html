@@ -1293,11 +1293,39 @@ img, video { max-width: 100%; height: auto; }
                 <!-- كوب القهوة البرمجي </> وساعة المكتب على اليسار -->
                 <div class="hidden sm:flex items-center gap-4">
                     <!-- ساعة مكتب صغيرة -->
-                    <div class="w-11 h-11 rounded-full bg-stone-200 border-4 border-stone-700 shadow-lg flex items-center justify-center relative" title="توقيت الإنجاز">
-                        <div class="w-0.5 h-3 bg-stone-900 absolute top-2 origin-bottom rotate-45"></div>
-                        <div class="w-0.5 h-3.5 bg-rose-600 absolute top-1.5 origin-bottom -rotate-12"></div>
+                    <div id="desk-clock" class="w-11 h-11 rounded-full bg-stone-200 border-4 border-stone-700 shadow-lg flex items-center justify-center relative" title="الساعة الحقيقية">
+                        <div class="ch-hour" style="position:absolute;left:50%;bottom:50%;width:2px;height:12px;background:#1c1917;border-radius:1px;transform-origin:50% 100%;transform:translateX(-50%) rotate(0deg)"></div>
+                        <div class="ch-min" style="position:absolute;left:50%;bottom:50%;width:2px;height:14px;background:#e11d48;border-radius:1px;transform-origin:50% 100%;transform:translateX(-50%) rotate(0deg)"></div>
+                        <div class="ch-sec" style="position:absolute;left:50%;bottom:50%;width:1px;height:15px;background:#44403c;border-radius:1px;transform-origin:50% 100%;transform:translateX(-50%) rotate(0deg)"></div>
                         <div class="w-1.5 h-1.5 rounded-full bg-stone-900 z-10"></div>
                     </div>
+                    <script>
+                    (function () {
+                        function startDeskClock() {
+                            var face = document.getElementById("desk-clock");
+                            if (!face) return;
+                            var hh = face.querySelector(".ch-hour"),
+                                mm = face.querySelector(".ch-min"),
+                                ss = face.querySelector(".ch-sec");
+                            function tick() {
+                                var d = new Date();
+                                var sec = d.getSeconds() + d.getMilliseconds() / 1000;
+                                var min = d.getMinutes() + sec / 60;
+                                var hr = (d.getHours() % 12) + min / 60;
+                                hh.style.transform = "translateX(-50%) rotate(" + (hr * 30) + "deg)";
+                                mm.style.transform = "translateX(-50%) rotate(" + (min * 6) + "deg)";
+                                ss.style.transform = "translateX(-50%) rotate(" + (sec * 6) + "deg)";
+                            }
+                            tick();
+                            setInterval(tick, 1000);
+                        }
+                        if (document.readyState === "loading") {
+                            document.addEventListener("DOMContentLoaded", startDeskClock);
+                        } else {
+                            startDeskClock();
+                        }
+                    })();
+                    </script>
                     <!-- كوب القهوة الأبيض بشعار </> -->
                     <div class="relative flex items-center">
                         <div class="w-12 h-12 rounded-b-2xl rounded-t-md bg-gradient-to-r from-slate-100 to-slate-300 shadow-xl flex items-center justify-center border-t-4 border-amber-950">
