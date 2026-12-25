@@ -1146,7 +1146,7 @@ img, video { max-width: 100%; height: auto; }
                                 <!-- دبابيس التثبيت العلوية للبوستر -->
                                 <div class="flex items-center justify-between -mt-6 mb-2 px-2">
                                     <div class="push-pin" style="background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b);"></div>
-                                    <span class="px-3 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-black shadow-md flex items-center gap-1.5">
+                                    <span id="ann-strip" class="px-3 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-black shadow-md flex items-center gap-1.5">
                                         <i class="fa-solid fa-bullhorn animate-pulse"></i>
                                         <span>إعلان هام ومثبت</span>
                                     </span>
@@ -1850,9 +1850,21 @@ img, video { max-width: 100%; height: auto; }
                     btn2Color: "telegram",
                     imageUrl: "",
                     active: true
+                },
+                {
+                    id: 503,
+                    badge: "جديد",
+                    title: "المراجعات النهائية للمرحلة الإعدادية",
+                    desc: "مجانًا وحصريًا على منصة شرارة العلم",
+                    btnText: "افتح منصة شرارة العلم",
+                    btnUrl: "https://sharara-platform-production.up.railway.app",
+                    btnColor: "platform",
+                    accent: "#0d9488",
+                    imageUrl: "",
+                    active: true
                 }
             ],
-            version: 7,
+            version: 8,
             projects: [
                 {
                     id: 201,
@@ -1982,7 +1994,8 @@ img, video { max-width: 100%; height: auto; }
         function renderAnnouncementButton(text, url, color) {
             const palettes = {
                 whatsapp: { bg: "#25D366", fg: "#052e16", icon: "fa-brands fa-whatsapp" },
-                telegram: { bg: "#229ED9", fg: "#ffffff", icon: "fa-brands fa-telegram" }
+                telegram: { bg: "#229ED9", fg: "#ffffff", icon: "fa-brands fa-telegram" },
+                platform: { bg: "linear-gradient(135deg,#0ea5e9,#0d9488)", fg: "#ffffff", icon: "fa-solid fa-graduation-cap" }
             };
             const p = palettes[color];
             if (p) {
@@ -2031,6 +2044,12 @@ img, video { max-width: 100%; height: auto; }
             const current = activeList[currentAnnouncementIndex];
             const cardEl = document.getElementById("active-announcement-card");
 
+            const stripEl = document.getElementById("ann-strip");
+            if (stripEl) {
+                stripEl.style.background = current.accent || "";
+                stripEl.style.color = current.accent ? "#ffffff" : "";
+            }
+
             const imageHtml = current.imageUrl && current.imageUrl.trim() !== ""
                 ? `<div class="w-full h-24 rounded-xl overflow-hidden border border-amber-300 shadow-sm mb-2">
                        <img src="${current.imageUrl}" alt="${current.title}" class="w-full h-full object-cover" onerror="this.parentElement.style.display='none'">
@@ -2043,7 +2062,8 @@ img, video { max-width: 100%; height: auto; }
                     <h3 class="font-black text-sm sm:text-base text-slate-900 leading-snug">
                         ${current.title}
                     </h3>
-                    <span class="px-2 py-0.5 rounded-md bg-amber-500/25 text-amber-900 font-extrabold text-[10px] shrink-0">
+                    <span class="px-2 py-0.5 rounded-md ${current.accent ? "" : "bg-amber-500/25 text-amber-900"} font-extrabold text-[10px] shrink-0"
+                          ${current.accent ? `style="background:${current.accent}22;color:${current.accent}"` : ""}>
                         ${current.badge || "إعلان"}
                     </span>
                 </div>
