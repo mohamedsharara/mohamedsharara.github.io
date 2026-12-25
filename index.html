@@ -1080,7 +1080,7 @@ img, video { max-width: 100%; height: auto; }
                                         <img id="display-avatar" onclick="event.stopPropagation(); this.classList.remove('avatar-tap'); void this.offsetWidth; this.classList.add('avatar-tap'); return false;"
                                              src=""
                                              alt="أ. محمد حسن شرارة"
-                                             class="w-full h-full object-contain hidden">
+                                             class="w-full h-full hidden" style="object-fit:contain">
                                         <!-- صورة رمزية احترافية افتراضية في حال عدم رفع صورة -->
                                         <div id="avatar-fallback" class="w-full h-full bg-gradient-to-br from-slate-800 via-slate-900 to-amber-950 flex flex-col items-center justify-center text-amber-300 p-2 text-center">
                                             <div class="w-14 h-14 rounded-full bg-amber-500/20 border-2 border-amber-400/50 flex items-center justify-center mb-1.5">
@@ -2672,31 +2672,6 @@ img, video { max-width: 100%; height: auto; }
   }
   swipeClose('customize-modal', function(){ if(typeof closeCustomizeModal === 'function') closeCustomizeModal(); });
   swipeClose('announcements-modal', function(){ if(typeof closeAnnouncementsManager === 'function') closeAnnouncementsManager(); });
-})();
-</script>
-<script>
-(function(){
-  var wrap = document.getElementById('avatar-tap-zone');
-  if(!wrap) return;
-  var last = 0;
-  function enableEdit(){
-    try{ localStorage.removeItem('sharara_edit_mode'); }catch(e){}
-    try{ sessionStorage.setItem('sharara_edit_mode','1'); }catch(e){}
-    try{
-      var u = new URL(location.href);
-      u.searchParams.set('edit','1');
-      location.href = u.toString();
-    }catch(e){ location.search = '?edit=1'; }
-  }
-  function handle(ev){
-    var now = Date.now();
-    if(now - last < 400){ ev.preventDefault(); ev.stopPropagation(); last = 0; enableEdit(); return; }
-    last = now;
-  }
-  wrap.addEventListener('click', handle, false);
-  wrap.addEventListener('touchend', function(ev){ handle(ev); }, {passive:false});
-  wrap.addEventListener('dblclick', function(ev){ ev.preventDefault(); enableEdit(); }, false);
-  wrap.addEventListener('touchstart', function(ev){ if(Date.now()-last < 400){ ev.preventDefault(); } }, {passive:false});
 })();
 </script>
 <script>
