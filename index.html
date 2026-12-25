@@ -1900,7 +1900,7 @@ img, video { max-width: 100%; height: auto; }
                     active: true
                 }
             ],
-            version: 12,
+            version: 13,
             projects: [
                 {
                     id: 201,
@@ -2339,15 +2339,12 @@ img, video { max-width: 100%; height: auto; }
 
             appState.projects.forEach((proj) => {
                 const hasUrl = !!(proj.url && proj.url.trim() !== "" && proj.url !== "#");
-                const card = document.createElement(hasUrl ? "a" : "div");
-                if (hasUrl) {
-                    card.href = proj.url;
-                    card.target = "_blank";
-                    card.rel = "noopener noreferrer";
-                }
+                const card = document.createElement("div");
                 card.setAttribute("aria-label", proj.title);
-                card.className = "group block bg-stone-100 hover:bg-white text-slate-900 rounded-2xl p-4 shadow-lg border-t-8 border-amber-600 " + (hasUrl ? "cursor-pointer hover:-translate-y-1.5 " : "") + "transition-all duration-300 flex flex-col justify-between no-underline";
+                card.className = "group relative bg-stone-100 hover:bg-white text-slate-900 rounded-2xl p-4 shadow-lg border-t-8 border-amber-600 transition-all duration-300 flex flex-col justify-between" + (hasUrl ? " cursor-pointer hover:-translate-y-1.5" : "");
                 card.innerHTML = `
+                    ${hasUrl ? `<a href="${proj.url}" target="_blank" rel="noopener noreferrer" aria-label="${proj.title}" class="absolute inset-0 z-10 rounded-2xl"></a>` : ""}
+                    <div class="${hasUrl ? "pointer-events-none " : ""}flex flex-col justify-between h-full">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <div class="w-10 h-10 rounded-xl ${proj.iconBg ? '' : 'bg-gradient-to-br ' + (proj.color || 'from-amber-500 to-amber-700')} text-white flex items-center justify-center shadow overflow-hidden"${proj.iconBg ? ` style="background:${proj.iconBg}"` : ''}>
@@ -2365,14 +2362,20 @@ img, video { max-width: 100%; height: auto; }
                         </p>
                     </div>
                     <div class="mt-4 pt-2.5 border-t border-slate-200 flex items-center justify-between gap-2 text-xs font-extrabold text-amber-700">
-                        <span class="flex items-center gap-1.5">
-                            <span>${proj.kind === 'app' ? 'فتح التطبيق' : 'فتح الرابط'}</span>
-                            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
-                        </span>
-                        <span role="button" tabindex="0" class="js-proj-info shrink-0 px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-500 hover:text-white text-amber-900 transition flex items-center gap-1">
+                        ${hasUrl
+                            ? `<a href="${proj.url}" target="_blank" rel="noopener noreferrer" class="js-proj-open relative z-20 pointer-events-auto flex items-center gap-1.5">
+                                   <span>${proj.kind === 'app' ? 'فتح التطبيق' : 'فتح الرابط'}</span>
+                                   <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                               </a>`
+                            : `<span class="flex items-center gap-1.5">
+                                   <span>${proj.kind === 'app' ? 'فتح التطبيق' : 'فتح الرابط'}</span>
+                                   <i class="fa-solid fa-arrow-left"></i>
+                               </span>`}
+                        <span role="button" tabindex="0" class="js-proj-info relative z-20 pointer-events-auto shrink-0 px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-500 hover:text-white text-amber-900 transition flex items-center gap-1">
                             <i class="fa-solid fa-circle-info"></i>
                             <span>تفاصيل</span>
                         </span>
+                    </div>
                     </div>
                 `;
                 const info = card.querySelector(".js-proj-info");
