@@ -5,9 +5,12 @@
 (function(){
   try{
     var k='sharara_edit_mode', q=new URLSearchParams(location.search), v=q.get('edit')||q.get('admin');
-    if(v==='1'||v==='true'){ localStorage.setItem(k,'1'); }
-    else if(v==='0'){ localStorage.removeItem(k); }
-    window.__ADMIN = localStorage.getItem(k)==='1';
+    try{ localStorage.removeItem(k); }catch(e){}
+    try{
+      if(v==='1'||v==='true'){ sessionStorage.setItem(k,'1'); }
+      else if(v==='0'){ sessionStorage.removeItem(k); }
+      window.__ADMIN = sessionStorage.getItem(k)==='1';
+    }catch(e){ window.__ADMIN = (v==='1'||v==='true'); }
   }catch(e){ window.__ADMIN=false; }
 })();
 </script>
@@ -2677,7 +2680,8 @@ img, video { max-width: 100%; height: auto; }
   if(!wrap) return;
   var last = 0;
   function enableEdit(){
-    try{ localStorage.setItem('sharara_edit_mode','1'); }catch(e){}
+    try{ localStorage.removeItem('sharara_edit_mode'); }catch(e){}
+    try{ sessionStorage.setItem('sharara_edit_mode','1'); }catch(e){}
     try{
       var u = new URL(location.href);
       u.searchParams.set('edit','1');
@@ -2744,6 +2748,7 @@ img, video { max-width: 100%; height: auto; }
 
   function exitEditMode(){
     try{ localStorage.removeItem('sharara_edit_mode'); }catch(e){}
+    try{ sessionStorage.removeItem('sharara_edit_mode'); }catch(e){}
     window.__ADMIN = false;
     try{
       var u = new URL(location.href);
