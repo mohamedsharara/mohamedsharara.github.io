@@ -32,7 +32,12 @@
 .ms-htxt b{display:block;color:var(--p-cream);font-size:13.5px;font-weight:800;line-height:1.3}
 .ms-htxt i{display:block;color:#e6d5b8;font-size:10.4px;font-style:normal;margin-top:2px}
 .ms-close{background:rgba(255,247,219,.14);border:0;color:var(--p-cream);width:26px;height:26px;border-radius:8px;font-size:14px;cursor:pointer;line-height:1}
-.ms-body{flex:1;min-height:0;overflow:auto;background:#fdf8ea;padding:10px;display:flex;flex-direction:column;gap:8px}
+.ms-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;background:#fdf8ea;padding:10px;display:flex;flex-direction:column;gap:8px;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#b88b58 transparent}
+.ms-body::-webkit-scrollbar{width:6px}
+.ms-body::-webkit-scrollbar-track{background:transparent}
+.ms-body::-webkit-scrollbar-thumb{background:#c9a878;border-radius:999px}
+.ms-body::-webkit-scrollbar-thumb:hover{background:#b88b58}
 .ms-m{max-width:92%;padding:8px 9px;border-radius:12px;font-size:12.2px;line-height:1.65;color:var(--p-ink)}
 .ms-bot{align-self:flex-start;background:var(--p-cream);border:1px solid #e7d9b4;border-top-right-radius:3px}
 .ms-user{align-self:flex-end;background:var(--p-wood-mid);color:var(--p-cream);border-top-left-radius:3px}
@@ -235,7 +240,7 @@
     scroll(); return m;
   }
   function user(text) { body.appendChild(el('div', 'ms-m ms-user', esc(text))); scroll(); }
-  function scroll() { body.scrollTop = body.scrollHeight; }
+  function scroll() { body.style.scrollBehavior = 'auto'; body.scrollTop = body.scrollHeight; body.style.scrollBehavior = ''; }
   function chips(list, onPick) {
     var box = el('div', 'ms-chips');
     list.forEach(function (c) { var b = el('button', 'ms-chip', esc(c)); b.onclick = function () { onPick(c); }; box.appendChild(b); });
@@ -396,6 +401,17 @@
       return submitBooking();
     }
     if (st === 'fail') { user('احجز مع الأستاذ'); bookingScreen(); fillDemo(); return submitBooking(); }
+    if (st === 'long') {
+      var qs = ['الاشتراك بكام لأولى ثانوي؟', 'والترم التاني لوحده؟', 'طيب المراجعة بكام؟', 'وفيه كام حصة مجانية؟', 'إزاي أدفع؟'];
+      var as = ['أولى ثانوي: الترم 200 جنيه، والترمين مع بعض 350، والمراجعة 150.',
+                'الترم التاني لوحده 200 جنيه برضه، وباقة الترمين بتوفرلك 50.',
+                'فترة المراجعة 150 جنيه، وبتفتح في وقتها على المنصة.',
+                'فيه حصتين مجانية كاملين، تشوف الشرح والامتحان قبل ما تدفع.',
+                'فودافون كاش على 01069485880 أو إنستاباي على mohamedsharara59@instapay، وبعدها الأستاذ بيفعّل حسابك.'];
+      for (var i = 0; i < qs.length; i++) { user(qs[i]); bot(esc(as[i])); }
+      bot(esc('ولو حبيت، أقدر أحجزلك مع الأستاذ أو أفتحلك صفحة الاشتراك.'), actions([{ label: T.plansBtn, kind: 'p', href: CFG.plans }, { label: 'احجز مع الأستاذ', kind: 'g', onclick: function () { user('احجز مع الأستاذ'); bookingScreen(); } }]));
+      return;
+    }
     if (st === 'fallback') { var i = panel.querySelector('#msInput'); i.value = 'المنصة بتشتغل على الموبايل؟'; return send(); }
   }
   function fillDemo() {
