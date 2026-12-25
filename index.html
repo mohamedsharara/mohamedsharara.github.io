@@ -1862,9 +1862,27 @@ img, video { max-width: 100%; height: auto; }
                     accent: "#0d9488",
                     imageUrl: "",
                     active: true
+                },
+                {
+                    id: 504,
+                    badge: "الابتدائي",
+                    title: "اختبارات تفاعلية وشرح لمنهج ICT",
+                    desc: "للصف الرابع والخامس والسادس الابتدائي",
+                    btnText: "رابعة",
+                    btnUrl: "https://mohamedsharara.github.io/kody-tech-grade4-questions/",
+                    btnColor: "grade",
+                    btn2Text: "خامسة",
+                    btn2Url: "https://mohamedsharara.github.io/kody-tech-grade5-questions/",
+                    btn2Color: "grade",
+                    btn3Text: "سادسة",
+                    btn3Url: "https://mohamedsharara.github.io/kody-tech-grade6-questions/",
+                    btn3Color: "grade",
+                    accent: "#7c3aed",
+                    imageUrl: "",
+                    active: true
                 }
             ],
-            version: 8,
+            version: 9,
             projects: [
                 {
                     id: 201,
@@ -1995,13 +2013,20 @@ img, video { max-width: 100%; height: auto; }
             const palettes = {
                 whatsapp: { bg: "#25D366", fg: "#052e16", icon: "fa-brands fa-whatsapp" },
                 telegram: { bg: "#229ED9", fg: "#ffffff", icon: "fa-brands fa-telegram" },
-                platform: { bg: "linear-gradient(135deg,#0ea5e9,#0d9488)", fg: "#ffffff", icon: "fa-solid fa-graduation-cap" }
+                platform: { bg: "linear-gradient(135deg,#0ea5e9,#0d9488)", fg: "#ffffff", icon: "fa-solid fa-graduation-cap" },
+                grade: { bg: "#7c3aed", fg: "#ffffff", icon: "" }
             };
             const p = palettes[color];
+            const hasUrl = url && url !== "#" && url.trim() !== "";
             if (p) {
+                const inner = `${p.icon ? `<i class="${p.icon}"></i>` : ""}<span>${text}</span>`;
+                if (!hasUrl) {
+                    return `<span style="background:${p.bg};color:${p.fg};white-space:nowrap;opacity:.55;cursor:default"
+                       class="flex-1 py-2 px-2.5 rounded-xl font-black text-[11px] sm:text-xs text-center shadow-md flex items-center justify-center gap-1.5">${inner}</span>`;
+                }
                 return `<a href="${url}" target="_blank" rel="noopener noreferrer" style="background:${p.bg};color:${p.fg};white-space:nowrap"
                    class="flex-1 py-2 px-2.5 rounded-xl font-black text-[11px] sm:text-xs text-center shadow-md transition flex items-center justify-center gap-1.5">
-                    <i class="${p.icon}"></i><span>${text}</span>
+                    ${inner}
                 </a>`;
             }
             return `<a href="${url}" target="_blank" rel="noopener noreferrer"
@@ -2072,7 +2097,8 @@ img, video { max-width: 100%; height: auto; }
                 </p>
                 <div class="pt-1 flex flex-wrap gap-2">
                     ${renderAnnouncementButton(current.btnText || "التفاصيل", current.btnUrl || "#", current.btnColor)}
-                    ${current.btn2Text && current.btn2Url ? renderAnnouncementButton(current.btn2Text, current.btn2Url, current.btn2Color) : ""}
+                    ${current.btn2Text ? renderAnnouncementButton(current.btn2Text, current.btn2Url, current.btn2Color) : ""}
+                    ${current.btn3Text ? renderAnnouncementButton(current.btn3Text, current.btn3Url, current.btn3Color) : ""}
                 </div>
             `;
 
@@ -2164,6 +2190,10 @@ img, video { max-width: 100%; height: auto; }
                     itemData.btn2Text = prevItem.btn2Text || "";
                     itemData.btn2Url = prevItem.btn2Url || "";
                     itemData.btn2Color = prevItem.btn2Color || "";
+                    itemData.btn3Text = prevItem.btn3Text || "";
+                    itemData.btn3Url = prevItem.btn3Url || "";
+                    itemData.btn3Color = prevItem.btn3Color || "";
+                    itemData.accent = prevItem.accent || "";
                 }
             }
 
