@@ -496,6 +496,10 @@
             border:1px solid rgba(226,192,122,.28);box-shadow:0 3px 8px -6px rgba(0,0,0,.8);white-space:nowrap}
         .skill-chip i{color:#e2c07a;font-size:.72rem}
 
+        /* السطر التعريفي القصير تحت الاسم والمهارات */
+        .seo-intro{font-size:11px;line-height:1.6;font-weight:600;color:#4a3826;margin:.5rem 0 0;max-width:34rem;text-align:right}
+        @media (max-width:639px){ .seo-intro{font-size:9.5px;line-height:1.55;max-width:none;text-align:center;margin:.4rem 0 0} }
+
         /* شعار كودي في سطح المكتب */
         .kody-logo{display:block;width:104px;height:104px;object-fit:contain;
             filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
@@ -1279,17 +1283,16 @@ img, video { max-width: 100%; height: auto; }
                                     <span class="skill-chip"><i class="fa-solid fa-window-maximize"></i>Visual Basic</span>
                                 </div>
 
+                                <!-- سطر تعريفي قصير تحت الاسم والمهارات -->
+                                <p class="seo-intro">
+                                    مدرس حاسب وحاسوب وبرمجة و ICT لطلاب الابتدائي والإعدادي والثانوي والبكالوريا، في المنصورة والقاهرة وأونلاين لكل مصر وخارجها.
+                                </p>
+
                                 <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
                                     <button onclick="focusStep('telegram')" class="px-3 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-amber-300 font-bold text-xs border border-amber-400/40 shadow-lg transition flex items-center gap-1.5">
                                         <span>ابدأ الجولة</span>
                                         <i class="fa-solid fa-arrow-down animate-bounce"></i>
                                     </button>
-                                </div>
-                                <div class="pt-2 space-y-1.5 max-w-xl">
-                                    <h2 class="text-sm sm:text-base font-black text-amber-100" style="margin:0">مدرس حاسب وحاسوب وبرمجة و ICT</h2>
-                                    <p class="text-[11px] sm:text-xs font-semibold text-amber-100/85 leading-relaxed">
-                                        أ. محمد حسن شرارة مدرس حاسب وحاسوب وتكنولوجيا معلومات واتصالات وبرمجة، لطلاب الابتدائي والإعدادي والثانوي والبكالوريا، في المنصورة والقاهرة وأونلاين لكل مصر وخارجها. شرح وبنوك أسئلة وامتحانات إلكترونية ومذكرات ومراجعات.
-                                    </p>
                                 </div>
                             </div>
                         </div>
