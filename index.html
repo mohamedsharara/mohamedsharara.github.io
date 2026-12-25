@@ -424,6 +424,14 @@
             border:1px solid rgba(226,192,122,.28);box-shadow:0 3px 8px -6px rgba(0,0,0,.8);white-space:nowrap}
         .skill-chip i{color:#e2c07a;font-size:.72rem}
 
+        /* توهج متدرّج للمبة بادج الترحيب: خافت ثم قوي ثم خافت، بنفس توقيت 1s */
+        .led-core{animation:ledGlow 1s ease-in-out infinite}
+        @keyframes ledGlow{
+            0%,100%{box-shadow:0 0 3px 0 rgba(62,232,165,.55), 0 0 7px 1px rgba(62,232,165,.28); filter:brightness(.94)}
+            50%{box-shadow:0 0 8px 2px rgba(62,232,165,1), 0 0 15px 4px rgba(62,232,165,.55); filter:brightness(1.14)}
+        }
+        @media (prefers-reduced-motion: reduce){ .led-core{animation:none} }
+
         /* شريط التابات العلوي */
         .top-tabs-bar{backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);
             transition:background-color .25s ease,box-shadow .25s ease,backdrop-filter .25s ease,-webkit-backdrop-filter .25s ease,border-color .25s ease}
@@ -1117,7 +1125,7 @@ img, video { max-width: 100%; height: auto; }
                             <!-- البيانات الشخصية المثبتة على اللوحة -->
                             <div class="text-center sm:text-right space-y-2.5 flex-1">
                                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950/75 text-amber-200 text-xs font-bold border border-amber-400/30 shadow">
-                                    <span style="position:relative;display:inline-block;width:.5rem;height:.5rem;flex:none"><span class="w-2 h-2 rounded-full animate-ping" style="position:absolute;inset:0;background:#3ee8a5"></span><span class="w-2 h-2 rounded-full" style="position:absolute;inset:0;background:radial-gradient(circle at 35% 30%, #c9ffe9, #3ee8a5 60%, #10b981);box-shadow:0 0 5px 1px rgba(62,232,165,.9), 0 0 10px 2px rgba(62,232,165,.45)"></span></span>
+                                    <span style="position:relative;display:inline-block;width:.5rem;height:.5rem;flex:none"><span class="w-2 h-2 rounded-full animate-ping" style="position:absolute;inset:0;background:#3ee8a5"></span><span class="w-2 h-2 rounded-full led-core" style="position:absolute;inset:0;background:radial-gradient(circle at 35% 30%, #c9ffe9, #3ee8a5 60%, #10b981)"></span></span>
                                     <span id="display-badge-top">مرحباً بكم في مكتبي الرقمي التفاعلي</span>
                                 </div>
 
