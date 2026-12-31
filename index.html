@@ -2023,6 +2023,18 @@ img, video { max-width: 100%; height: auto; }
             youtubeUrl: "https://www.youtube.com/@kodycode",
             announcements: [
                 {
+                    id: 506,
+                    badge: "إعلان هام",
+                    title: "مراجعة ليلة الامتحان — أولى بكالوريا",
+                    desc: "مادة البرمجة والذكاء الاصطناعي — الترم الأول<br>٤ أجزاء كاملة، مجانًا على منصة شرارة العلم",
+                    btnText: "سجل الآن",
+                    btnUrl: "https://sharara-el-elm.pages.dev/#/login",
+                    btnColor: "platform",
+                    accent: "#0d9488",
+                    imageUrl: "",
+                    active: true
+                },
+                {
                     id: 501,
                     badge: "حجز كورسات",
                     title: "بدء حجز مجموعات البرايفت للترم التاني للمرحلة الإعدادية والثانوية",
@@ -2088,7 +2100,7 @@ img, video { max-width: 100%; height: auto; }
                     active: true
                 }
             ],
-            version: 22,
+            version: 23,
             projects: [
                 {
                     id: 201,
@@ -2329,7 +2341,7 @@ img, video { max-width: 100%; height: auto; }
 
             // تحديث شريط الإعلانات المضيء أعلى سطح المكتب
             document.getElementById("ticker-badge").textContent = current.badge || "إعلان";
-            document.getElementById("ticker-text").textContent = `${current.title}: ${current.desc}`;
+            document.getElementById("ticker-text").textContent = `${current.title}: ${String(current.desc || "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, "")}`;
             const tickerLink = document.getElementById("ticker-link");
             tickerLink.textContent = current.btnText || "التفاصيل";
             tickerLink.href = current.btnUrl || "#";
